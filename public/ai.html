@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagath AI — free, open-source AI for Discord servers</title>
+<meta name="description" content="Dagath AI is a free, open-source AI assistant for everyone using Dagath. Chat with top models, set up AutoMod in seconds, and bring your own key for any provider.">
+<meta property="og:title" content="Dagath AI">
+<meta property="og:description" content="The AI that knows your server as well as you do. Free plan, open source, 100+ models.">
+<meta name="theme-color" content="#060a18">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/ai.css?v=1">
+<link rel="stylesheet" href="/cosmetics.css?v=1">
+<script src="/ai.js?v=1" defer></script>
+</head>
+<body class="landing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield" viewBox="0 0 34 34"><path d="M17 2 30 7v9c0 8-5.6 13.4-13 16C9.6 29.4 4 24 4 16V7z" fill="#12204A" stroke="#4C8DFF" stroke-width="1.6"/><path d="M12 10h5.2c4 0 6.8 2.7 6.8 6.5S21.2 23 17.2 23H12z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="25" cy="9" r="3" fill="#ff3d55"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+</svg>
+
+<div class="l-wrap" id="top">
+  <header class="l-top">
+    <a class="logo" href="/"><svg width="34" height="34" aria-hidden="true"><use href="#shield"/></svg><span>Dagath <b>AI</b></span></a>
+    <nav class="l-nav" aria-label="Main">
+      <a href="#features">Features</a><a href="#plans">Plans</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn white" href="/login" id="navCta">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      <span>Login with Discord</span></a>
+  </header>
+
+  <section class="l-hero">
+    <div class="l-glow a" aria-hidden="true"></div><div class="l-glow b" aria-hidden="true"></div>
+    <div class="l-copy">
+      <div class="l-pill"><span class="dot"></span>Free · Open source · <span id="modelCount">Many</span> models</div>
+      <h1>The AI that knows <span>your server</span> as well as you do.</h1>
+      <p class="l-lead">Dagath AI is a free, open-source assistant for everyone using Dagath. Chat with top models, set up AutoMod in seconds, and bring your own key for any provider.</p>
+      <div class="l-ctas">
+        <a class="btn lg" href="/chat" id="heroCta">Start chatting free <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost lg" href="#open-source"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>View the code</a>
+      </div>
+      <p class="l-fine">No card needed. Log in with Discord and you're in.</p>
+    </div>
+
+    <div class="l-demo" aria-label="Example chat">
+      <div class="l-demo-top"><div class="l-lights"><i></i><i></i><i></i></div><span class="badge">Dagath Helper</span></div>
+      <div class="l-demo-body" id="demo">
+        <div class="msg-u">How do I stop raid bots joining my server?</div>
+        <div class="msg-a"><div class="av">D</div><div class="body md" id="demoReply"><p>Turn on Dagath's anti-raid. It locks the server automatically when a join spike hits:</p><div class="code"><pre><code>/dagath-setup → Protection → Anti-raid: On
+/lockdown   // manual panic button</code></pre></div><p>Want me to suggest a join threshold for your member count?</p></div></div>
+      </div>
+      <div class="l-demo-input"><span>Ask Dagath AI anything…</span><span class="l-send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+    </div>
+  </section>
+</div>
+
+<section class="l-strip" aria-label="Supported providers">
+  <div class="l-marquee" aria-hidden="true"><span>Groq</span><span>Gemini</span><span>OpenRouter</span><span>Cerebras</span><span>Mistral</span><span>DeepSeek</span><span>Llama</span><span>Qwen</span><span>OpenAI</span><span>Claude</span><span>Grok</span><span>Together</span><span>Groq</span><span>Gemini</span><span>OpenRouter</span><span>Cerebras</span><span>Mistral</span><span>DeepSeek</span><span>Llama</span><span>Qwen</span><span>OpenAI</span><span>Claude</span><span>Grok</span><span>Together</span></div>
+  <p class="sr">Works with Groq, Gemini, OpenRouter, Cerebras, Mistral, DeepSeek, OpenAI, Claude, Grok and Together.</p>
+</section>
+
+<div class="l-wrap">
+  <section class="l-sec" id="features">
+    <div class="l-head"><span class="kicker">What it does</span><h2>One chat for everything Dagath, and everything else.</h2></div>
+    <div class="l-grid">
+      <article class="l-card"><div class="l-ic" style="background:var(--blue)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h3>Dagath Helper</h3><p>Knows every Dagath command and dashboard page. Ask how to set something up and get the exact steps.</p></article>
+      <article class="l-card"><div class="l-ic" style="background:var(--red)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Any model</h3><p>Switch between free models from Groq, Gemini and OpenRouter, or premium ones on Pro, from one picker.</p></article>
+      <article class="l-card"><div class="l-ic" style="background:#3a4670"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></div><h3>Bring your own key</h3><p>Paste a key from any provider and chat with no daily limit. Free on every plan, stored encrypted, only for you.</p></article>
+      <article class="l-card"><div class="l-ic" style="background:var(--blue)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Chats &amp; projects</h3><p>History saved to your Discord account. Group chats into projects and pick up on any device.</p></article>
+      <article class="l-card"><div class="l-ic" style="background:var(--red)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/></svg></div><h3>Attach files</h3><p>Drop in a log, a config or a script and ask what's wrong with it. On Plus and Pro.</p></article>
+      <article class="l-card"><div class="l-ic" style="background:#3a4670"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><h3>Your cosmetics</h3><p>Themes from shop.dagath.cc recolour Dagath AI for you too.</p></article>
+    </div>
+  </section>
+
+  <section class="l-sec" id="plans">
+    <div class="l-head c"><span class="kicker">Plans</span><h2>Start free. Upgrade when you need more.</h2>
+      <p>Dagath Premium Lifetime holders get Plus free. Pay with a key or Dagath Credits.</p></div>
+    <div class="l-plans">
+      <div class="l-plan"><div><div class="nm">Free</div><div class="tg">For everyone</div></div><div class="pr"><b>$0</b><span>forever</span></div>
+        <ul><li><svg class="i"><use href="#check"/></svg><span><b data-daily="free">40</b> messages a day</span></li><li><svg class="i"><use href="#check"/></svg>Free models</li><li><svg class="i"><use href="#check"/></svg>Dagath Helper mode</li><li><svg class="i"><use href="#check"/></svg>Saved chat history</li></ul>
+        <a class="btn ghost" href="/chat">Start free</a></div>
+      <div class="l-plan feat"><span class="ribbon">Most popular</span><div><div class="nm">Plus</div><div class="tg">Free with Premium Lifetime</div></div><div class="pr"><b data-price="plus">$5</b><span>/ month</span></div>
+        <ul><li><svg class="i"><use href="#check"/></svg><span><b data-daily="plus">300</b> messages a day</span></li><li><svg class="i"><use href="#check"/></svg>Faster, smarter models</li><li><svg class="i"><use href="#check"/></svg>Attach files</li><li><svg class="i"><use href="#check"/></svg>Projects</li></ul>
+        <a class="btn" href="/chat#plans">Get Plus</a></div>
+      <div class="l-plan"><div><div class="nm">Pro</div><div class="tg">For power users</div></div><div class="pr"><b data-price="pro">$12</b><span>/ month</span></div>
+        <ul><li><svg class="i"><use href="#check"/></svg><span><b data-daily="pro">1000</b> messages a day</span></li><li><svg class="i"><use href="#check"/></svg>Premium models (GPT, Claude, Gemini Pro)</li><li><svg class="i"><use href="#check"/></svg>Longest answers</li><li><svg class="i"><use href="#check"/></svg>Everything in Plus</li></ul>
+        <a class="btn white" href="/chat#plans">Get Pro</a></div>
+      <div class="l-plan"><div><div class="nm">Your own key</div><div class="tg">Any plan</div></div><div class="pr"><b>$0</b><span>you pay your provider</span></div>
+        <ul><li><svg class="i"><use href="#check"/></svg>10 providers</li><li><svg class="i"><use href="#check"/></svg>No daily limit</li><li><svg class="i"><use href="#check"/></svg>Key stored encrypted</li><li><svg class="i"><use href="#check"/></svg>Any model they offer</li></ul>
+        <a class="btn ghost" href="/chat#keys">Add a key</a></div>
+    </div>
+    <p class="l-fine" style="text-align:center">Plus and Pro keys look like <code>DM-AI-PLUS-XXXX-XXXX</code>. Redeem them on ai.dagath.cc — your time starts when you redeem.</p>
+  </section>
+
+  <section class="l-sec" id="open-source">
+    <div class="l-oss">
+      <div><span class="kicker">Open source</span><h2>Every line is public.</h2>
+        <p style="margin:0;color:var(--dim)">MIT licensed. Read the code, run your own copy, or send a pull request. Bring-your-own-key chats go straight to your provider and never use Dagath's accounts.</p>
+        <a class="btn ghost" id="ghBtn" href="#open-source" style="align-self:flex-start">Star on GitHub</a></div>
+      <div class="l-term"><div><i>$</i> git clone <span id="ghUrl">https://github.com/…/dagath-ai</span></div><div><i>$</i> cd dagath-ai &amp;&amp; npm install</div><div><i>$</i> npm start</div><div class="ok">✓ Dagath AI running on :3000 · MIT</div></div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="faq">
+    <div class="l-head c"><h2>Questions</h2></div>
+    <div class="l-faq">
+      <details><summary>Is Dagath AI really free?</summary><p>Yes. The Free plan uses free model tiers with a daily message limit. Plus and Pro add more messages and better models.</p></details>
+      <details><summary>Do I need Dagath in my server?</summary><p>No. Anyone can log in with Discord. Helper mode is most useful if you run Dagath, and General mode is for anything else.</p></details>
+      <details><summary>I have Dagath Premium Lifetime. Do I get Plus?</summary><p>Yes. Log in with the Discord account that redeemed the Lifetime key and Plus switches on by itself.</p></details>
+      <details><summary>How do I pay for Plus or Pro?</summary><p>Buy a key from the Dagath store, or use Dagath Credits on shop.dagath.cc. Then redeem it in the chat app under Plans.</p></details>
+      <details><summary>What happens to my API key?</summary><p>It's encrypted before it's saved and only ever sent to the provider you picked. You can delete it any time, and "Delete my data" wipes everything.</p></details>
+    </div>
+  </section>
+
+  <footer class="l-foot">
+    <span>© 2026 Dagath. Made by PhantomAshMC and Slushie Princess.</span>
+    <nav aria-label="Footer"><a href="https://dagath.cc" id="siteLink">dagath.cc</a><a href="https://dagath.cc/tos">TOS</a><a href="https://dagath.cc/privacy">Privacy</a><a href="https://dagath.cc" id="supportLink">Support</a></nav>
+  </footer>
+</div>
+</body>
+</html>

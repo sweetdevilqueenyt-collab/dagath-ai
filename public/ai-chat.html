@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dagath AI</title>
+<meta name="theme-color" content="#060a18">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/ai.css?v=1">
+<link rel="stylesheet" href="/cosmetics.css?v=1">
+<script src="/ai-chat.js?v=1" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield" viewBox="0 0 34 34"><path d="M17 2 30 7v9c0 8-5.6 13.4-13 16C9.6 29.4 4 24 4 16V7z" fill="#12204A" stroke="#4C8DFF" stroke-width="1.6"/><path d="M12 10h5.2c4 0 6.8 2.7 6.8 6.5S21.2 23 17.2 23H12z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="25" cy="9" r="3" fill="#ff3d55"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="rail" aria-label="App">
+    <a class="logo" href="/" aria-label="Dagath AI home"><svg width="34" height="34" aria-hidden="true"><use href="#shield"/></svg></a>
+    <button class="rail-btn on" data-tip="Chats" data-go="chats" aria-label="Chats"><svg class="i"><use href="#i-chat"/></svg></button>
+    <button class="rail-btn" data-tip="Studio — pictures" data-open="studio" aria-label="Studio"><svg class="i"><use href="#i-image"/></svg></button>
+    <button class="rail-btn" data-tip="Projects" data-open="projects" aria-label="Projects"><svg class="i"><use href="#i-folder"/></svg></button>
+    <button class="rail-btn" data-tip="Your API keys" data-open="keys" aria-label="Your API keys"><svg class="i"><use href="#i-key"/></svg></button>
+    <button class="rail-btn" data-tip="Plans" data-open="plans" aria-label="Plans"><svg class="i"><use href="#i-star"/></svg></button>
+    <div class="grow"></div>
+    <button class="rail-btn" data-tip="Settings" data-open="settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+    <div class="avatar" id="avatar" title="">·</div>
+  </nav>
+
+  <aside class="side" id="side" aria-label="Chats">
+    <div class="mob">
+      <button class="chip" data-open="studio">Studio</button><button class="chip" data-open="projects">Projects</button><button class="chip" data-open="keys">Keys</button><button class="chip" data-open="plans">Plans</button><button class="chip" data-open="settings">Settings</button>
+    </div>
+    <button class="btn ghost" id="newChat"><svg class="i"><use href="#i-plus"/></svg>New chat</button>
+    <label><span class="sr">Search chats</span><input type="search" class="side-search" id="search" placeholder="Search chats" autocomplete="off"></label>
+    <div class="side-proj" id="projFilter"></div>
+    <div class="side-list" id="chatList" role="list"></div>
+    <div class="usage" id="usage"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="bar-top">
+      <button class="iconbtn menu" id="menuBtn" aria-label="Open chat list"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="picker">
+        <button id="modelBtn" aria-haspopup="listbox" aria-expanded="false"><span class="dot"></span><span id="modelName">Loading…</span><small id="modelSub"></small><svg class="i"><use href="#i-down"/></svg></button>
+        <div class="pop" id="modelPop" role="listbox" aria-label="Choose a model"></div>
+      </div>
+      <div class="grow"></div>
+      <div class="seg" role="group" aria-label="Mode">
+        <button data-mode="helper" class="on" aria-pressed="true" title="Knows every Dagath command and setting">Helper</button>
+        <button data-mode="general" aria-pressed="false" title="A general assistant for anything">General</button>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="welcome" id="welcome">
+        <svg width="56" height="56" aria-hidden="true"><use href="#shield"/></svg>
+        <h1 id="hello">Hey there.</h1>
+        <p>Ask anything about setting up Dagath, or switch to General for everything else.</p>
+        <div class="starters" id="starters"></div>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-in">
+        <div class="attached" id="attached"></div>
+        <form class="box" id="form">
+          <input type="file" id="file" class="sr" multiple accept=".txt,.md,.log,.json,.js,.mjs,.cjs,.ts,.py,.lua,.java,.cs,.cpp,.c,.h,.html,.css,.yml,.yaml,.toml,.ini,.cfg,.env.example,.xml,.csv,.sql,.sh">
+          <button type="button" class="iconbtn" id="attachBtn" aria-label="Attach a text file"><svg class="i"><use href="#i-clip"/></svg></button>
+          <button type="button" class="iconbtn" data-open="studio" aria-label="Studio: make a picture" title="Studio: make a picture"><svg class="i"><use href="#i-image"/></svg></button>
+          <label style="flex:1;display:flex"><span class="sr">Message</span><textarea id="input" rows="1" placeholder="Ask Dagath AI anything…" autocomplete="off"></textarea></label>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send"><svg class="i"><use href="#i-up"/></svg></button>
+        </form>
+        <p class="fine">Dagath AI can make mistakes. Check important settings before saving.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
