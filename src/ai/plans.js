@@ -40,8 +40,8 @@ const PROVIDERS = {
 
 // Dagath's own models (used on Free / Plus / Pro). Free tiers first.
 const MODELS = [
-  { id: 'llama-70b', label: 'Llama 3.3 70B', provider: 'groq', model: 'llama-3.3-70b-versatile', plan: 'free', note: 'Fast, all-round' },
-  { id: 'llama-8b', label: 'Llama 3.1 8B', provider: 'groq', model: 'llama-3.1-8b-instant', plan: 'free', note: 'Instant replies' },
+  { id: 'gpt-oss-20b', label: 'GPT-OSS 20B', provider: 'groq', model: 'openai/gpt-oss-20b', plan: 'free', note: 'Fast, all-round' },
+  { id: 'qwen', label: 'Qwen 3.8 27B', provider: 'groq', model: 'qwen/qwen3.8-27b', plan: 'free', note: 'Smart and friendly' },
   { id: 'gemini-flash', label: 'Gemini 2.5 Flash', provider: 'gemini', model: 'gemini-2.5-flash', plan: 'free', note: 'Long answers' },
   { id: 'deepseek-free', label: 'DeepSeek V3', provider: 'openrouter', model: 'deepseek/deepseek-chat-v3-0324:free', plan: 'free', note: 'Free via OpenRouter' },
   { id: 'gpt-oss', label: 'GPT-OSS 120B', provider: 'groq', model: 'openai/gpt-oss-120b', plan: 'plus', note: 'Smart and fast' },
