@@ -290,7 +290,7 @@ async function studioMake({ res, session, body, json }) {
     if (!provider) return json(res, 503, { error: 'AI pictures aren’t switched on yet. Text art works, or add your own Together/OpenAI key.' });
     if (st.images.daily <= 0) return json(res, 403, { error: 'AI pictures are on Plus and Pro. Text art is free — or add your own Together/OpenAI key.', upgrade: true });
     if (st.images.left <= 0) return json(res, 429, { error: `You’ve made all ${st.images.daily} AI pictures for today. More tomorrow.`, upgrade: true });
-    key = process.env[provider === 'together' ? 'TOGETHER_API_KEY' : 'OPENAI_API_KEY'];
+    key = images.houseKey(provider);
   }
 
   const refused = await images.checkPrompt(prompt);

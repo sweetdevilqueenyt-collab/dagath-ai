@@ -3,7 +3,7 @@
 // Two ways to make one:
 //   text art   your name glowing over a dark backdrop, drawn by the bot itself (images/render.js — the same
 //              art /generate makes). Free on every plan, no outside service.
-//   AI image   a picture from a prompt, made by an image model (Together FLUX or OpenAI). Plus and Pro, or
+//   AI image   a picture from a prompt, made by an image model (Cloudflare Workers AI FLUX — free — Together or OpenAI). Plus and Pro, or
 //              anyone who saved their own Together / OpenAI key.
 //
 // Every AI picture comes out at the exact size Discord wants (emoji 128×128, sticker 320×320, banner …),
@@ -98,16 +98,38 @@ async function checkPrompt(prompt) {
 /* ------------------------------------------------------------------ image providers */
 
 // Which image service Dagath's own plans use: AI_IMAGE_PROVIDER=together|openai (defaults to whichever key is set).
+// cloudflare = Workers AI (FLUX schnell), free daily allowance on any Cloudflare account:
+//   CF_ACCOUNT_ID + CF_AI_TOKEN (an API token with the "Workers AI" permission)
+const KEYS = { together: ['TOGETHER_API_KEY'], openai: ['OPENAI_API_KEY'], cloudflare: ['CF_ACCOUNT_ID', 'CF_AI_TOKEN'] };
+const hasProvider = (p) => (KEYS[p] || []).every((k) => String(process.env[k] || '').trim());
+
 function houseProvider() {
   const want = String(process.env.AI_IMAGE_PROVIDER || '').toLowerCase();
-  const has = (p) => Boolean(String(process.env[p === 'together' ? 'TOGETHER_API_KEY' : 'OPENAI_API_KEY'] || '').trim());
-  if (want && has(want)) return want;
-  if (has('together')) return 'together';
-  if (has('openai')) return 'openai';
+  if (want && hasProvider(want)) return want;
+  for (const p of ['cloudflare', 'together', 'openai']) if (hasProvider(p)) return p;
   return null;
 }
 
+/** The key to use for Dagath's own image provider. */
+const houseKey = (p) => (p === 'cloudflare' ? process.env.CF_AI_TOKEN : process.env[KEYS[p]?.[0]]);
+
 async function generate({ provider, key, prompt, w, h }) {
+  if (provider === 'cloudflare') {
+    const acct = String(process.env.CF_ACCOUNT_ID || '').trim();
+    const model = process.env.AI_IMAGE_MODEL_CLOUDFLARE || '@cf/black-forest-labs/flux-1-schnell';
+    const base = process.env.AI_IMAGE_BASE_CLOUDFLARE || `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(acct)}/ai/run`;
+    const r = await fetch(`${base}/${model}`, {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+      body: JSON.stringify({ prompt, steps: 8 }),
+      signal: AbortSignal.timeout(90_000),
+    });
+    const t = await r.text();
+    if (!r.ok) throw Object.assign(new Error(`cloudflare ${r.status}`), { friendly: imgErr(r.status, t, 'Cloudflare') });
+    let j; try { j = JSON.parse(t); } catch { j = null; }
+    const b64 = j?.result?.image || j?.image;
+    if (b64) return Buffer.from(b64, 'base64');
+    throw Object.assign(new Error('no image'), { friendly: 'The image service sent nothing back. Try again.' });
+  }
   if (provider === 'together') {
     const model = process.env.AI_IMAGE_MODEL_TOGETHER || 'black-forest-labs/FLUX.1-schnell';
     const r = await fetch(`${process.env.AI_IMAGE_BASE_TOGETHER || 'https://api.together.xyz/v1'}/images/generations`, {
@@ -146,6 +168,7 @@ function imgErr(status, text, name) {
   if (status === 401 || status === 403) return `${name} turned the key down.`;
   if (status === 429) return `${name} is busy or the limit was hit. Try again in a minute.`;
   if (status === 402) return `${name} says the account is out of credit.`;
+  if (/daily free allocation|neurons/i.test(text)) return `${name}'s free daily image allowance is used up. More tomorrow.`;
   return `${name} couldn't make that image (${status}). Try again.`;
 }
 
@@ -248,4 +271,4 @@ function buildPrompt(kind, style, prompt) {
   return [String(prompt).trim(), KINDS[kind].hint, STYLES[style] || '', 'no text, no watermark, no signature, safe for work'].filter(Boolean).join(', ');
 }
 
-module.exports = { KINDS, STYLES, checkPrompt, localCheck, houseProvider, generate, finish, textArt, fontList, save, list, file, remove, eraseUser, record, buildPrompt };
+module.exports = { KINDS, STYLES, checkPrompt, localCheck, houseProvider, houseKey, generate, finish, textArt, fontList, save, list, file, remove, eraseUser, record, buildPrompt };

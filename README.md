@@ -5,7 +5,7 @@ A free, open-source AI assistant for Discord communities — the code behind **[
 - **Chat** with free and premium models from Groq, Gemini, OpenRouter, Cerebras, Mistral and more — streamed, saved, with projects.
 - **Dagath Helper mode** — knows Dagath's commands and dashboard (when run inside the Dagath bot).
 - **Bring your own key** for 10 providers, encrypted at rest, with no daily limit.
-- **Studio** — profile pictures, banners, emojis, stickers and server icons at Discord's exact sizes (text art for free, AI pictures with Together FLUX or OpenAI).
+- **Studio** — profile pictures, banners, emojis, stickers and server icons at Discord's exact sizes (text art for free, AI pictures with Cloudflare Workers AI — free — Together FLUX or OpenAI).
 - **Safety first** — every picture prompt is filtered before it's sent anywhere (sexual content, anything suggestive involving minors, gore, hate, self-harm, real-person deepfakes, other people's characters/logos), plus OpenAI moderation when a key is set. Every prompt is logged.
 - **Plans** — Free, Plus and Pro with daily limits, redeemable keys (`DM-AI-PLUS-XXXX-XXXX`), and a store webhook for Sell.app / SellAuth.
 - Plain Node.js, no framework, no build step, no database — JSON files in `data/`.
