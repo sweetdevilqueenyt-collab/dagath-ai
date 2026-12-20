@@ -41,7 +41,7 @@ const SHOP = (process.env.SHOP_URL || 'https://shop.dagath.cc').replace(/\/$/, '
 const ID = /^[a-f0-9]{16}$/;
 
 const CONTEXT_MESSAGES = 24;      // how many earlier messages the model sees
-const CONTEXT_CHARS = 48_000;     // …and at most this much text of them
+const CONTEXT_CHARS = { free: 10_000, plus: 24_000, pro: 48_000 }; // …and at most this much text (free model tiers have small per-minute limits)
 const MAX_MESSAGE = 16_000;       // one typed message
 const MAX_FILE = 60_000;          // one attached text file (3 fit under the server's 256 KB body limit)
 const MAX_FILES = 3;
@@ -99,14 +99,14 @@ function contentOf(m) {
   return `${m.content}${files}`;
 }
 
-function contextFor(chat, systemPrompt) {
+function contextFor(chat, systemPrompt, maxChars = 24_000) {
   const out = [];
   let chars = 0;
   for (let i = chat.messages.length - 1; i >= 0 && out.length < CONTEXT_MESSAGES; i--) {
     const m = chat.messages[i];
     if (m.role !== 'user' && m.role !== 'assistant') continue;
     const c = contentOf(m);
-    if (chars + c.length > CONTEXT_CHARS && out.length) break;
+    if (chars + c.length > maxChars && out.length) break;
     chars += c.length;
     out.unshift({ role: m.role, content: c });
   }
@@ -175,12 +175,14 @@ async function chatStream({ req, res, session, body, client, json }) {
   res.on('close', () => { closed = true; ac.abort(); });
   const ping = setInterval(() => { try { res.write(': ping\n\n'); } catch { /* gone */ } }, 15_000);
 
-  const prompt = chat.mode === 'general' ? helper.generalPrompt() : helper.helperPrompt(client);
+  const current = store.getChat(session.id, chat.id);
+  const recent = current.messages.filter((m) => m.role === 'user').slice(-2).map((m) => m.content).join(' ');
+  const prompt = chat.mode === 'general' ? helper.generalPrompt() : helper.helperPrompt(client, recent);
   let got = '';
   try {
     const r = await providers.stream({
       provider: run.provider, key: run.key, model: run.model, maxTokens: st.maxOut,
-      messages: contextFor(store.getChat(session.id, chat.id), prompt),
+      messages: contextFor(current, prompt, run.counts ? (CONTEXT_CHARS[st.plan] || CONTEXT_CHARS.free) : CONTEXT_CHARS.pro),
       signal: AbortSignal.any ? AbortSignal.any([ac.signal, AbortSignal.timeout(180_000)]) : ac.signal,
       onDelta: (d) => { got += d; send('delta', { d }); },
     });

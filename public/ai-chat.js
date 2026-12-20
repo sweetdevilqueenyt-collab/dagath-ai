@@ -168,7 +168,7 @@
     const show = !S.chat || !S.chat.messages.length;
     $('#welcome').style.display = show ? '' : 'none';
     if (!show) return;
-    const name = (S.me?.user?.name || '').split(' ')[0];
+    const name = ((S.me?.user?.name || '').match(/[\p{L}\p{N}_]{2,}/u) || [''])[0];
     $('#hello').textContent = name ? `Hey ${name}, what can I help with?` : 'What can I help with?';
     $('#starters').innerHTML = STARTERS[S.mode].map(([t, p]) => `<button class="starter" data-starter="${esc(p)}"><b>${esc(t)}</b><small>${esc(p)}</small></button>`).join('')
       + '<button class="starter" data-open="studio"><b>Make a picture</b><small>Profile pictures, banners, emojis, stickers and server icons.</small></button>';
